@@ -1,181 +1,551 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="MACOSTYLE | Moda deportiva femenina en tendencia. Encuentra leggins, enterizos, shorts y faldas en tendencia, con variedad de tallas, colores y diseños." />
-  <title>MACOSTYLE | Moda deportiva femenina en tendencia</title>
-
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MACOSTYLE — Tienda deportiva femenina</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
-    body { background-color: #fff; color: #000; overflow-x: hidden; }
-    header { background-color: #000; color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; position: sticky; top: 0; z-index: 10; }
-    header h1 { font-family: 'Playfair Display', serif; letter-spacing: 1px; }
-    nav ul { display: flex; list-style: none; gap: 1.5rem; }
-    nav a { color: #fff; text-decoration: none; transition: 0.3s; font-weight: 500; }
-    nav a:hover { color: #f48fb1; }
-
-    .banner {
-      background-color: #000;
-      color: #fff;
-      text-align: center;
-      padding: 3rem 1rem;
-      font-size: 1.6rem;
-      font-weight: 600;
-      animation: floatText 4s ease-in-out infinite alternate;
-      text-shadow: 0 0 10px #f48fb1;
+    :root{
+      --bg:#ffffff;
+      --fg:#0b0b0b;
+      --muted:#777;
+      --accent:#000;
+      --soft-pink: #ffeef2;
     }
-    @keyframes floatText {
-      0% { transform: translateY(0); }
-      100% { transform: translateY(-5px); }
-    }
-
-    section { padding: 3rem 2rem; opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
-    section.visible { opacity: 1; transform: translateY(0); }
-
-    .productos { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem; }
-    .producto {
-      border: 1px solid #ccc; border-radius: 12px; overflow: hidden; transition: 0.3s;
-      background: #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    }
-    .producto:hover { transform: translateY(-5px); }
-    .producto img { width: 100%; height: 300px; object-fit: cover; }
-    .producto .info { padding: 1rem; }
-    .producto h3 { font-size: 1.2rem; font-weight: 600; }
-    .producto p { margin: 0.5rem 0; font-size: 0.9rem; }
-    .precio { color: #f48fb1; font-weight: bold; }
-
-    .footer {
-      background: #000; color: #fff; text-align: center; padding: 2rem; margin-top: 3rem;
-    }
-    .footer a { color: #f48fb1; text-decoration: none; }
-
-    button {
-      background-color: #f48fb1; color: #fff; border: none; padding: 0.6rem 1.2rem;
-      border-radius: 6px; cursor: pointer; transition: 0.3s;
-    }
-    button:hover { background-color: #e91e63; }
-
-    .categorias { display: flex; justify-content: center; gap: 2rem; margin-top: 1rem; }
-    .categorias button { background: #000; color: #fff; border: 1px solid #f48fb1; }
-    .categorias button:hover { background: #f48fb1; color: #000; }
+    *{box-sizing:border-box}
+    body{font-family:Poppins,system-ui,Arial; margin:0; background:var(--bg); color:var(--fg); -webkit-font-smoothing:antialiased}
+    header{background:var(--bg); padding:18px 22px; display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f3f3f3;position:sticky;top:0;z-index:40}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{font-family:'Playfair Display',serif;font-size:30px;letter-spacing:0.6px}
+    .tag{font-size:13px;color:var(--muted)}
+    .nav{display:flex;gap:10px;align-items:center}
+    .nav button{background:none;border:0;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600}
+    .nav button.active{background:var(--fg);color:var(--bg)}
+    .badge{background:#fafafa;padding:6px 10px;border-radius:999px;font-size:13px;border:1px solid #eee}
+    .promo{background:var(--soft-pink);color:#2d0b14;padding:10px 14px;border-radius:10px;border:1px solid #ffd6e4;font-weight:600}
+    .container{max-width:1150px;margin:20px auto;padding:0 16px}
+    .grid{display:grid;gap:18px}
+    .cols-3{grid-template-columns:280px 1fr 360px}
+    .card{background:var(--bg);border-radius:12px;padding:14px;box-shadow:0 6px 18px rgba(11,11,11,0.04);border:1px solid #f6f6f6}
+    .product{display:flex;gap:12px;align-items:center}
+    .product img{width:86px;height:86px;object-fit:cover;border-radius:12px;border:1px solid #eee}
+    .btn{background:var(--fg);color:var(--bg);padding:9px 14px;border-radius:12px;border:0;cursor:pointer;font-weight:600}
+    .muted{color:var(--muted);font-size:13px}
+    input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #eee;font-family:Poppins}
+    .small{font-size:13px}
+    .list{display:flex;flex-direction:column;gap:10px}
+    .products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .product-card img{width:100%;height:260px;object-fit:cover;border-radius:12px}
+    .heart{font-size:14px;margin-left:6px;color:#ff3d8f}
+    .price{font-weight:700;font-size:16px}
+    .color-dot{width:18px;height:18px;border-radius:50%;display:inline-block;border:1px solid #ddd;margin-right:6px;vertical-align:middle}
+    .color-label{display:flex;align-items:center;gap:8px}
+    footer{padding:18px;text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
+    @media (max-width:1000px){.cols-3{grid-template-columns:1fr} .container{padding:12px}}
   </style>
 </head>
-
 <body>
   <header>
-    <h1>MACOSTYLE</h1>
-    <nav>
-      <ul>
-        <li><a href="#inicio">Inicio</a></li>
-        <li><a href="#tienda">Tienda</a></li>
-        <li><a href="#promos">Promociones</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a href="#soporte">Soporte</a></li>
-        <li><a href="https://www.instagram.com/macostyle_" target="_blank">@macostyle_</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <div id="inicio" class="banner">✨ Bienvenida a MACOSTYLE — Donde la moda deportiva se vuelve estilo ✨</div>
-
-  <section id="tienda">
-    <h2 style="text-align:center; font-size:1.8rem;">Nuestra Tienda</h2>
-    <div class="categorias">
-      <button onclick="mostrarCategoria('enterizo')">Enterizo</button>
-      <button onclick="mostrarCategoria('falda')">Falda</button>
-      <button onclick="mostrarCategoria('short')">Short</button>
-      <button onclick="mostrarCategoria('leggins')">Leggins</button>
+    <div class="brand">
+      <div style="display:flex;flex-direction:column">
+        <div class="logo">MACOSTYLE</div>
+        <div class="tag">Ropa deportiva femenina · Conjuntos & Athleisure</div>
+      </div>
+      <div style="margin-left:8px" class="promo">🎉 20% OFF en conjuntos esta semana</div>
     </div>
 
-    <div class="productos" id="lista-productos"></div>
-  </section>
+    <div class="nav">
+      <button id="nav-home" class="active">Tienda</button>
+      <button id="nav-account">Mi cuenta</button>
+      <button id="nav-support">Soporte</button>
+      <button id="nav-analytics">Analytics</button>
+      <a href="https://www.instagram.com/macostyle.ec" target="_blank" class="badge">Instagram @macostyle.ec</a>
+    </div>
+  </header>
 
-  <section id="promos">
-    <h2 style="text-align:center;">Promociones</h2>
-    <p style="text-align:center; margin-top:1rem;">✨ Obtén 10% de descuento en tu primera compra registrándote en MACOSTYLE ✨</p>
-  </section>
+  <main class="container">
+    <div id="app" class="grid cols-3">
+      <!-- Left: Auth / Carrito -->
+      <aside class="card" style="height:fit-content">
+        <div id="auth-area">
+          <div id="welcome">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong id="user-greeting">Bienvenida</strong>
+              <span class="badge" id="cart-count">0 items</span>
+            </div>
+            <p class="muted small">Regístrate para guardar tallas y obtener promociones exclusivas.</p>
+          </div>
+          <div id="auth-forms" style="margin-top:12px"></div>
+        </div>
 
-  <section id="faq">
-    <h2 style="text-align:center;">Preguntas Frecuentes</h2>
-    <ul style="margin-top:1rem; max-width:700px; margin:auto; line-height:1.8;">
-      <li><b>¿Cuánto tarda el envío?</b> Depende de tu ubicación. En promedio, entre 3 y 7 días hábiles.</li>
-      <li><b>¿Qué métodos de pago aceptan?</b> Tarjetas, transferencias y pagos digitales.</li>
-      <li><b>¿Puedo cambiar un producto?</b> Sí, dentro de los primeros 5 días hábiles tras recibirlo.</li>
-    </ul>
-  </section>
+        <hr style="margin:12px 0;border:none;border-top:1px solid #f6f6f6">
 
-  <section id="soporte">
-    <h2 style="text-align:center;">Soporte y Atención</h2>
-    <p style="text-align:center; margin-top:1rem;">¿Tienes dudas? Nuestro equipo te atenderá por el chat de soporte dentro del sitio o en Instagram <a href="https://www.instagram.com/macostyle_" target="_blank">@macostyle_</a>.</p>
-  </section>
+        <div>
+          <strong>Carrito</strong>
+          <div id="cart-list" class="list" style="margin-top:10px"></div>
+          <div class="space-between" style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+            <span class="muted">Subtotal:</span><strong id="cart-total">$0.00</strong>
+          </div>
+          <div style="margin-top:12px">
+            <button class="btn" id="checkout-btn">Checkout</button>
+          </div>
+        </div>
+      </aside>
 
-  <div class="footer">
-    <p>© 2025 MACOSTYLE | Moda deportiva femenina en tendencia</p>
-    <p>Síguenos en <a href="https://www.instagram.com/macostyle_" target="_blank">@macostyle_</a></p>
-  </div>
+      <!-- Center: Main view -->
+      <section>
+        <div class="card" id="main-view">
+          <!-- contenido dinámico -->
+        </div>
+      </section>
+
+      <!-- Right: Recomendados / FAQ -->
+      <aside class="card">
+        <div style="margin-bottom:12px">
+          <strong>Recomendados <span class="heart">❤</span></strong>
+          <div id="recommended" style="margin-top:10px" class="list"></div>
+        </div>
+
+        <hr style="margin:12px 0;border:none;border-top:1px solid #f6f6f6">
+
+        <div>
+          <strong>Preguntas frecuentes</strong>
+          <div style="margin-top:8px" id="faq-list"></div>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      MACOSTYLE © <span id="year"></span> · Moda deportiva femenina · Instagram @macostyle.ec
+    </footer>
+  </main>
 
   <script>
-    const productos = [
-      {
-        categoria: 'enterizo',
-        nombre: 'Enterizo deportivo negro',
-        descripcion: 'Enterizo ajustado con tela elástica y transpirable, ideal para entrenamientos intensos.',
-        precio: '$89.900',
-        imagen: 'https://images.pexels.com/photos/7679468/pexels-photo-7679468.jpeg',
-        tallas: ['S', 'M', 'L', 'XL']
-      },
-      {
-        categoria: 'falda',
-        nombre: 'Falda deportiva blanca',
-        descripcion: 'Falda con short interno, perfecta para combinar estilo y comodidad.',
-        precio: '$69.900',
-        imagen: 'https://images.pexels.com/photos/7679466/pexels-photo-7679466.jpeg',
-        tallas: ['S', 'M', 'L', 'Talla única']
-      },
-      {
-        categoria: 'short',
-        nombre: 'Short rosa en tendencia',
-        descripcion: 'Short elástico de cintura alta, cómodo y moderno para entrenamientos o uso diario.',
-        precio: '$59.900',
-        imagen: 'https://images.pexels.com/photos/7679467/pexels-photo-7679467.jpeg',
-        tallas: ['S', 'M', 'L', 'XL']
-      },
-      {
-        categoria: 'leggins',
-        nombre: 'Leggins deportivos gris',
-        descripcion: 'Leggins con tela moldeadora y cintura alta, cómodos y con ajuste perfecto.',
-        precio: '$79.900',
-        imagen: 'https://images.pexels.com/photos/3823039/pexels-photo-3823039.jpeg',
-        tallas: ['S', 'M', 'L', 'XL']
-      }
-    ];
+    document.getElementById('year').innerText = new Date().getFullYear();
 
-    function mostrarCategoria(cat) {
-      const contenedor = document.getElementById('lista-productos');
-      contenedor.innerHTML = '';
-      productos.filter(p => p.categoria === cat).forEach(p => {
-        contenedor.innerHTML += `
-          <div class="producto">
-            <img src="${p.imagen}" alt="${p.nombre}">
-            <div class="info">
-              <h3>${p.nombre}</h3>
-              <p>${p.descripcion}</p>
-              <p><b>Tallas:</b> ${p.tallas.join(', ')}</p>
-              <p class="precio">${p.precio}</p>
-              <button>Añadir al carrito</button>
-            </div>
+    // ---------- Base de datos local (simulada) ----------
+    const DB = {
+      users: JSON.parse(localStorage.getItem('ms_users')||'[]'),
+      products: JSON.parse(localStorage.getItem('ms_products')||'null') || [
+        {
+          id:201, sku:'MS-SET-201', title:'Set Seamless Sculpt (Top + Leggings)',
+          category:'Conjuntos deportivos',
+          price:48.00,
+          colors:['Negro','Lila','Oliva'],
+          sizes:['S','M','L','XL'],
+          img:'https://images.unsplash.com/photo-1544367567-0f2fcb009e1b?auto=format&fit=crop&w=900&q=60',
+          description:'Conjunto seamless de compresión media-alta. Top con soporte y leggings de cintura alta que moldean y sostienen. Tela transpirable, ideal para gym y pilates.'
+        },
+        {
+          id:202, sku:'MS-LEGG-202', title:'Leggings High-Waist Sculpt',
+          category:'Ropa deportiva',
+          price:26.00,
+          colors:['Negro','Gris melange','Blanco'],
+          sizes:['S','M','L','XL','TALLA UNICA'],
+          img:'https://images.unsplash.com/photo-1520975698512-8f4d0e3a4b9b?auto=format&fit=crop&w=900&q=60',
+          description:'Leggings moldeadores con cintura alta y tejido de alto rebote. Perfectos para entrenamientos intensos y uso diario athleisure.'
+        },
+        {
+          id:203, sku:'MS-TOP-203', title:'Top Deportivo Seamless',
+          category:'Ropa deportiva',
+          price:18.50,
+          colors:['Negro','Rosa palo','Blanco'],
+          sizes:['S','M','L','XL','TALLA UNICA'],
+          img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=60',
+          description:'Top sin costuras con soporte medio, bandeau interno y tela suave que no marca. Ideal para yoga y entrenamiento funcional.'
+        },
+        {
+          id:204, sku:'MS-SHORT-204', title:'Short Breath Run',
+          category:'Ropa deportiva',
+          price:20.00,
+          colors:['Negro','Azul marino','Blanco'],
+          sizes:['S','M','L','XL','TALLA UNICA'],
+          img:'https://images.unsplash.com/photo-1520975914942-6d6f6f28a0a8?auto=format&fit=crop&w=900&q=60',
+          description:'Short ligero con paneles de malla para ventilación. Cómodo para running y entrenamientos en clima cálido.'
+        },
+        {
+          id:205, sku:'MS-SET-205', title:'Conjunto PowerFlex Crop + Legging',
+          category:'Conjuntos deportivos',
+          price:52.00,
+          colors:['Negro','Rosa palo'],
+          sizes:['S','M','L','XL'],
+          img:'https://images.unsplash.com/photo-1520975123336-48f7ae7a6b2c?auto=format&fit=crop&w=900&q=60',
+          description:'Set premium PowerFlex con costuras planas y soporte extra. Diseño moderno y tendencia athleisure.'
+        }
+      ],
+      sessions:{ currentUserId:null },
+      cart: JSON.parse(localStorage.getItem('ms_cart')||'[]'),
+      views: JSON.parse(localStorage.getItem('ms_views')||'{}'),
+      orders: JSON.parse(localStorage.getItem('ms_orders')||'[]')
+    };
+    localStorage.setItem('ms_products', JSON.stringify(DB.products));
+
+    // ---------- Helpers ----------
+    function saveAll(){
+      localStorage.setItem('ms_users', JSON.stringify(DB.users));
+      localStorage.setItem('ms_cart', JSON.stringify(DB.cart));
+      localStorage.setItem('ms_views', JSON.stringify(DB.views));
+      localStorage.setItem('ms_orders', JSON.stringify(DB.orders));
+    }
+    function $(s){return document.querySelector(s)}
+    function formatMoney(n){return '$' + Number(n).toFixed(2)}
+
+    // ---------- Navigation ----------
+    const mainView = $('#main-view');
+    const nav = {home:$('#nav-home'),account:$('#nav-account'),support:$('#nav-support'),analytics:$('#nav-analytics')};
+    Object.values(nav).forEach(b=>b.addEventListener('click',()=>{
+      Object.values(nav).forEach(x=>x.classList.remove('active')); b.classList.add('active');
+      if(b.id==='nav-home') renderStore();
+      if(b.id==='nav-account') renderAccount();
+      if(b.id==='nav-support') renderSupport();
+      if(b.id==='nav-analytics') renderAnalytics();
+    }));
+
+    // ---------- Auth forms ----------
+    function renderAuthForms(){
+      const container = $('#auth-forms'); container.innerHTML='';
+      if(DB.sessions.currentUserId==null){
+        container.innerHTML = `
+          <div style="display:grid;gap:8px">
+            <input id="email" placeholder="Correo electrónico" />
+            <input id="name" placeholder="Nombre completo" />
+            <button id="signup" class="btn">Crear cuenta</button>
+            <hr style="border:none;border-top:1px solid #f6f6f6">
+            <input id="login-email" placeholder="Correo para iniciar sesión" />
+            <button id="login" class="btn">Iniciar sesión</button>
           </div>`;
+        $('#signup').addEventListener('click',()=>{
+          const email = $('#email').value.trim(); const name=$('#name').value.trim();
+          if(!email||!name){alert('Completa nombre y correo');return}
+          const exists = DB.users.find(u=>u.email===email);
+          if(exists){alert('Usuario ya existe, inicia sesión');return}
+          const id = Date.now(); DB.users.push({id,email,name,created:Date.now(),location:'',favorites:[],orders:[]});
+          DB.sessions.currentUserId=id; saveAll(); updateUI(); renderAccount();
+        });
+        $('#login').addEventListener('click',()=>{
+          const email = $('#login-email').value.trim(); const user = DB.users.find(u=>u.email===email);
+          if(!user){alert('Usuario no encontrado');return}
+          DB.sessions.currentUserId = user.id; saveAll(); updateUI(); renderAccount();
+        });
+      } else {
+        const user = DB.users.find(u=>u.id===DB.sessions.currentUserId);
+        container.innerHTML = `<div class="small">Conectada como <strong>${user.name}</strong><div style="margin-top:8px"><button id="logout" class="btn">Cerrar sesión</button></div></div>`;
+        $('#logout').addEventListener('click',()=>{DB.sessions.currentUserId=null; saveAll(); updateUI(); renderStore();});
+      }
+    }
+
+    // ---------- Store ---------- (filter: only Conjuntos deportivos, Ropa deportiva)
+    function renderStore(){
+      mainView.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><div><h2 style="margin:0">Tienda</h2><div class="muted">Encuentra tu talla perfecta · Conjuntos & Ropa deportiva</div></div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <input id="search" placeholder="Buscar productos..." style="min-width:200px"/>
+          <select id="filter-cat"><option value="">Todas</option><option value="Conjuntos deportivos">Conjuntos deportivos</option><option value="Ropa deportiva">Ropa deportiva</option></select>
+        </div></div>
+        <div style="margin-top:14px" id="products-area"></div>`;
+      $('#search').addEventListener('input', renderProducts);
+      $('#filter-cat').addEventListener('change', renderProducts);
+      renderProducts();
+    }
+
+    function renderProducts(){
+      const q = $('#search').value? $('#search').value.toLowerCase() : '';
+      const cat = $('#filter-cat').value;
+      // Only show products that belong to the two allowed categories
+      const allowed = ['Conjuntos deportivos','Ropa deportiva'];
+      const list = DB.products.filter(p => allowed.includes(p.category) && ( (p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q)) && (cat? p.category===cat : true) ));
+      const area = $('#products-area');
+      if(list.length===0){
+        area.innerHTML = `<div class="card"><div class="muted">No encontramos productos con esa búsqueda.</div></div>`;
+        return;
+      }
+      area.innerHTML = `<div class="products-grid">${list.map(p=>`<div class="product-card card" data-id="${p.id}">
+        <img src="${p.img}" alt="${p.title}">
+        <h4 style="margin:10px 0 6px 0">${p.title}</h4>
+        <div class="muted small">${p.category} — SKU: ${p.sku}</div>
+        <p class="muted small" style="margin-top:6px">${p.description.substring(0,100)}...</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+          <div class="price">${formatMoney(p.price)}</div>
+          <div><button class="btn small" data-action="view" data-id="${p.id}">Ver</button></div>
+        </div>
+      </div>`).join('')}</div>`;
+      document.querySelectorAll('[data-action=view]').forEach(b=>b.addEventListener('click',e=>{const id=+e.target.dataset.id; viewProduct(id);}));
+    }
+
+    // ---------- Producto: vista detallada (aquí aparecen tallas, colores y descripción) ----------
+    function viewProduct(id){
+      const p = DB.products.find(x=>x.id===id); if(!p) return;
+      recordView(id);
+      mainView.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div>
+            <h2 style="margin:0">${p.title}</h2>
+            <div class="muted small" style="margin-top:6px">${p.category} — SKU: ${p.sku}</div>
+          </div>
+          <div><button id="back-to-store" class="btn">Volver</button></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:360px 1fr;gap:18px;margin-top:14px">
+          <div>
+            <img src="${p.img}" alt="${p.title}" style="width:100%;height:420px;object-fit:cover;border-radius:12px;border:1px solid #f3f3f3">
+            <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+              ${p.colors.map(c=>`<div class="color-dot" title="${c}" style="${colorDotStyle(c)}"></div>`).join('')}
+            </div>
+          </div>
+          <div>
+            <p class="muted">${p.description}</p>
+
+            <div style="margin-top:12px">
+              <label style="font-weight:600">Color</label>
+              <select id="color-select" style="margin-top:6px">${p.colors.map(c=>`<option value="${c}">${c}</option>`).join('')}</select>
+            </div>
+
+            <div style="margin-top:12px">
+              <label style="font-weight:600">Talla</label>
+              <select id="size-select" style="margin-top:6px">${p.sizes.map(s=>`<option value="${s}">${s}</option>`).join('')}</select>
+            </div>
+
+            <div style="margin-top:12px;display:flex;align-items:center;gap:12px">
+              <div>
+                <label style="font-weight:600">Cantidad</label><br>
+                <input id="qty" type="number" value="1" min="1" style="width:110px;margin-top:6px">
+              </div>
+              <div style="margin-left:auto;display:flex;gap:8px">
+                <button id="add-cart" class="btn">Añadir al carrito</button>
+              </div>
+            </div>
+
+            <div style="margin-top:18px" class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div><strong class="price">${formatMoney(p.price)}</strong></div>
+                <div class="muted small">Envío estimado al finalizar compra</div>
+              </div>
+            </div>
+
+            <div style="margin-top:12px" class="muted small">
+              <strong>Referencias:</strong> ${p.sku} · Diseños en tendencia · Ajuste pensado para entrenamiento.
+            </div>
+
+          </div>
+        </div>
+      `;
+      $('#back-to-store').addEventListener('click', renderStore);
+      $('#add-cart').addEventListener('click', ()=>{
+        const color = $('#color-select').value; const size = $('#size-select').value; const qty = Number($('#qty').value||1);
+        addToCart({productId:p.id, title:p.title, sku:p.sku, color, size, price:p.price, qty});
       });
     }
 
-    const sections = document.querySelectorAll('section');
-    window.addEventListener('scroll', () => {
-      sections.forEach(sec => {
-        const top = sec.getBoundingClientRect().top;
-        if (top < window.innerHeight - 100) sec.classList.add('visible');
+    function colorDotStyle(name){
+      const map = {
+        'Negro':'background:#0b0b0b;',
+        'Blanco':'background:#ffffff;border:1px solid #ddd;',
+        'Gris melange':'background:linear-gradient(45deg,#d7d7d7,#f0f0f0);',
+        'Rosa palo':'background:linear-gradient(45deg,#ffd6e4,#ffcbd9);',
+        'Lila':'background:linear-gradient(45deg,#d6b3ff,#f3e8ff);',
+        'Oliva':'background:linear-gradient(45deg,#9bb07a,#d1e0c0);',
+        'Azul marino':'background:linear-gradient(45deg,#22303f,#41556a);'
+      };
+      return map[name] || 'background:#ddd;';
+    }
+
+    // ---------- Carrito ----------
+    function addToCart(item){
+      DB.cart.push(item); saveAll(); updateCartUI(); alert('Producto agregado al carrito');
+    }
+
+    function updateCartUI(){
+      const list = $('#cart-list'); list.innerHTML = '';
+      DB.cart.forEach((it,idx)=>{
+        const div = document.createElement('div'); div.className='product small';
+        div.innerHTML = `<div style="flex:1"><strong>${it.title}</strong><div class="muted small">${it.color} · ${it.size} — ${it.qty} x ${formatMoney(it.price)}</div></div><div><button data-idx="${idx}" class="btn">Quitar</button></div>`;
+        list.appendChild(div);
       });
+      document.querySelectorAll('#cart-list [data-idx]').forEach(b=>b.addEventListener('click', e=>{ const i = +e.target.dataset.idx; DB.cart.splice(i,1); saveAll(); updateCartUI(); }));
+      $('#cart-count').innerText = `${DB.cart.length} items`;
+      const subtotal = DB.cart.reduce((s,it)=>s + it.price*it.qty,0);
+      $('#cart-total').innerText = formatMoney(subtotal);
+    }
+
+    // ---------- Checkout (simulado con métodos: tarjeta, contra entrega, transferencia) ----------
+    $('#checkout-btn').addEventListener('click', ()=>{
+      if(DB.cart.length===0){ alert('Carrito vacío'); return; }
+      renderCheckout();
     });
+
+    function renderCheckout(){
+      mainView.innerHTML = `<h2>Checkout</h2>
+        <div style="display:grid;grid-template-columns:1fr 340px;gap:14px;margin-top:12px">
+          <div class="card">
+            <h4>Información de envío</h4>
+            <div style="display:grid;gap:8px;margin-top:8px">
+              <input id="ship-name" placeholder="Nombre destinataria">
+              <input id="ship-city" placeholder="Ciudad (ej. Bogotá)">
+              <input id="ship-address" placeholder="Dirección completa">
+              <select id="pay-method">
+                <option value="card">Tarjeta</option>
+                <option value="transfer">Transferencia</option>
+                <option value="cod">Contra entrega</option>
+              </select>
+              <button id="place-order" class="btn">Pagar ahora</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4>Resumen</h4>
+            <div id="checkout-summary" style="margin-top:8px"></div>
+          </div>
+        </div>`;
+
+      const summary = DB.cart.map(it=>`<div class="small">${it.title} — ${it.color} — ${it.size} x ${it.qty} — ${formatMoney(it.price*it.qty)}</div>`).join('');
+      const subtotal = DB.cart.reduce((s,it)=>s + it.price*it.qty,0);
+      $('#checkout-summary').innerHTML = summary + `<hr><div style="display:flex;justify-content:space-between"><div class="muted">Subtotal</div><div><strong>${formatMoney(subtotal)}</strong></div></div>`;
+
+      $('#place-order').addEventListener('click', ()=>{
+        const name = $('#ship-name').value.trim(); const city = $('#ship-city').value.trim(); const addr = $('#ship-address').value.trim(); const pay = $('#pay-method').value;
+        if(!name||!city||!addr){ alert('Completa la info de envío'); return; }
+        const order = {id:Date.now(), userId:DB.sessions.currentUserId||null, items:DB.cart, shipping:{name,city,address:addr}, payment:pay, status:'Procesando', created:Date.now(), estimatedDays: estimateShippingDays(DB.cart, city)};
+        DB.orders.push(order);
+        if(DB.sessions.currentUserId){
+          const u = DB.users.find(x=>x.id===DB.sessions.currentUserId);
+          if(u){ u.orders = u.orders||[]; u.orders.push(order.id); }
+        }
+        DB.cart = []; saveAll(); updateCartUI();
+        alert('Pedido creado (simulado). ID: ' + order.id + ' · Tiempo estimado: ' + order.estimatedDays + ' días');
+        renderStore();
+      });
+    }
+
+    function estimateShippingDays(items, city){
+      const totalItems = items.reduce((s,it)=>s + it.qty,0);
+      let days = Math.max(1, Math.ceil(totalItems * 1) + 1);
+      const c = city.toLowerCase();
+      if(c.includes('bogota')||c.includes('medellin')) days = Math.max(1, days - 1);
+      if(c.includes('amazon')||c.includes('guainia')) days += 3;
+      return days;
+    }
+
+    // ---------- Soporte y FAQ ----------
+    const FAQ = [
+      {q:'¿Qué tallas tienen?', a:'Tenemos S, M, L, XL y algunos modelos en Talla Única. Cada producto indica tallas disponibles.'},
+      {q:'¿Cómo solicito devolución?', a:'Contacta soporte con tu número de orden dentro de los 30 días. Conserva el producto en buen estado.'},
+      {q:'¿Qué métodos de pago hay?', a:'Tarjeta, Transferencia y Contra entrega (según zona).'}
+    ];
+
+    function renderSupport(){
+      mainView.innerHTML = `<h2>Soporte</h2>
+        <div style="display:grid;grid-template-columns:1fr 340px;gap:12px;margin-top:12px">
+          <div class="card">
+            <h4>Chat con soporte</h4>
+            <div id="support-messages" style="height:260px;overflow:auto;border-radius:8px;padding:8px;background:#fafafa"></div>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <input id="support-input" placeholder="Escribe tu mensaje">
+              <button id="send-support" class="btn">Enviar</button>
+            </div>
+          </div>
+          <div class="card">
+            <h4>FAQ</h4>
+            <div id="faq-area"></div>
+          </div>
+        </div>`;
+      const msgs = JSON.parse(localStorage.getItem('ms_support')||'[]'); const area = $('#support-messages');
+      area.innerHTML = msgs.map(m=>`<div class="small"><strong>${escapeHtml(m.from)}</strong>: ${escapeHtml(m.text)}</div>`).join('');
+      $('#send-support').addEventListener('click', ()=>{
+        const t = $('#support-input').value.trim(); if(!t) return;
+        const m = {from: DB.sessions.currentUserId ? DB.users.find(u=>u.id===DB.sessions.currentUserId).name : 'anon', text: t, when: Date.now()};
+        msgs.push(m); localStorage.setItem('ms_support', JSON.stringify(msgs)); area.innerHTML = msgs.map(m=>`<div class="small"><strong>${escapeHtml(m.from)}</strong>: ${escapeHtml(m.text)}</div>`).join(''); $('#support-input').value='';
+      });
+      $('#faq-area').innerHTML = FAQ.map(f=>`<div style="margin-bottom:10px"><strong>${f.q}</strong><div class="muted small">${f.a}</div></div>`).join('');
+    }
+
+    function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[c]); }
+
+    function renderFAQRight(){ const el = $('#faq-list'); el.innerHTML = FAQ.map(f=>`<div style="margin-bottom:8px"><strong>${f.q}</strong><div class="muted small">${f.a}</div></div>`).join(''); }
+
+    // ---------- Views & Recomendados ----------
+    function recordView(productId){
+      const uid = DB.sessions.currentUserId || 'anon';
+      DB.views[uid] = DB.views[uid]||[]; DB.views[uid].push(productId);
+      if(DB.views[uid].length>50) DB.views[uid].shift();
+      saveAll(); renderRecommended();
+    }
+    function renderRecommended(){
+      const rec = $('#recommended'); rec.innerHTML = '';
+      const uid = DB.sessions.currentUserId || 'anon'; const viewed = DB.views[uid] || [];
+      if(viewed.length===0){
+        const top = DB.products.slice(0,3);
+        top.forEach(p=>{ const el=document.createElement('div'); el.className='small'; el.innerHTML = `<strong>${p.title}</strong><div class="muted small">${formatMoney(p.price)}</div>`; rec.appendChild(el); });
+      } else {
+        const counts = {}; viewed.forEach(id=>{ const p = DB.products.find(x=>x.id===id); if(p) counts[p.category] = (counts[p.category]||0) + 1; });
+        const topCat = Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];
+        const picks = DB.products.filter(p=>p.category===topCat).slice(0,3);
+        picks.forEach(p=>{ const el=document.createElement('div'); el.className='small'; el.innerHTML = `<strong>${p.title}</strong><div class="muted small">${formatMoney(p.price)}</div>`; rec.appendChild(el); });
+      }
+    }
+
+    // ---------- Account ----------
+    function renderAccount(){
+      if(DB.sessions.currentUserId==null){
+        mainView.innerHTML = `<h2>Mi cuenta</h2><div class="muted small">Inicia sesión o crea una cuenta desde la barra lateral.</div>`;
+        renderAuthForms(); return;
+      }
+      const u = DB.users.find(x=>x.id===DB.sessions.currentUserId);
+      mainView.innerHTML = `<h2>Mi perfil</h2>
+        <div style="display:grid;grid-template-columns:1fr 340px;gap:12px;margin-top:12px">
+          <div class="card">
+            <h4>Información</h4>
+            <div style="display:grid;gap:8px;margin-top:8px">
+              <input id="profile-name" value="${escapeHtml(u.name)}">
+              <input id="profile-email" value="${escapeHtml(u.email)}" disabled>
+              <input id="profile-location" value="${escapeHtml(u.location||'')}" placeholder="Ciudad">
+              <button id="save-profile" class="btn">Guardar</button>
+            </div>
+          </div>
+          <div class="card">
+            <h4>Pedidos</h4>
+            <div id="orders-area"></div>
+          </div>
+        </div>`;
+      $('#save-profile').addEventListener('click', ()=>{ u.name = $('#profile-name').value; u.location = $('#profile-location').value; saveAll(); alert('Perfil guardado'); updateUI(); });
+      const ordersArea = $('#orders-area');
+      ordersArea.innerHTML = (u.orders || []).map(oid=>{ const o = DB.orders.find(x=>x.id===oid); return `<div class="small"><strong>Orden ${o.id}</strong> — ${o.status} — ${o.estimatedDays || '—'} días</div>`; }).join('') || '<div class="muted small">No hay pedidos</div>';
+      renderAuthForms();
+    }
+
+    // ---------- Analytics ----------
+    function renderAnalytics(){
+      const totalRevenue = DB.orders.reduce((s,o)=> s + o.items.reduce((ss,it)=> ss + it.price*it.qty,0),0);
+      const salesCount = DB.orders.length;
+      const productSales = {};
+      DB.orders.forEach(o=> o.items.forEach(it=>{ productSales[it.productId] = (productSales[it.productId]||0) + it.qty; }));
+      const top = Object.keys(productSales).map(id=>({id:+id,qty:productSales[id]})).sort((a,b)=>b.qty-a.qty).slice(0,5).map(x=>{ const p = DB.products.find(pp=>pp.id===x.id); return `${p? p.title : 'Producto '+x.id} — ${x.qty} uds`; });
+      mainView.innerHTML = `<h2>Analytics</h2>
+        <div style="display:grid;grid-template-columns:1fr 340px;gap:12px;margin-top:12px">
+          <div class="card">
+            <h4>Resumen</h4>
+            <div class="muted small">Ingresos totales: <strong>${formatMoney(totalRevenue)}</strong></div>
+            <div class="muted small">Pedidos: <strong>${salesCount}</strong></div>
+            <div style="margin-top:10px"><strong>Top productos</strong><div style="margin-top:8px">${top.join('<br/>')}</div></div>
+          </div>
+          <div class="card">
+            <h4>Vistas / Comportamiento</h4>
+            <pre style="font-size:12px;overflow:auto;height:220px">${JSON.stringify(DB.views,null,2)}</pre>
+          </div>
+        </div>`;
+    }
+
+    // ---------- Init ----------
+    function updateUI(){
+      const name = DB.sessions.currentUserId ? (DB.users.find(u=>u.id===DB.sessions.currentUserId).name) : 'Invitada';
+      $('#user-greeting').innerText = `Hola, ${name}`;
+      renderAuthForms(); updateCartUI(); renderRecommended(); renderFAQRight();
+    }
+
+    renderStore(); renderAuthForms(); updateCartUI(); renderRecommended(); renderFAQRight();
+
+    // expose for debugging
+    window.MACOSTYLE_CRM = {DB, saveAll, renderStore, renderAccount, renderSupport, renderAnalytics};
+
   </script>
 </body>
 </html>
